@@ -119,6 +119,7 @@ function updateFurniturePanelLayout() {
 
   if (!state.furnitureSelected) {
     frame.classList.remove("is-furniture-compact");
+    syncAreaPillCompact();
     return;
   }
 
@@ -127,6 +128,7 @@ function updateFurniturePanelLayout() {
   // At ≤1024 use the stacked Figma layout
   if (frameRect.width <= 1024) {
     frame.classList.add("is-furniture-compact");
+    syncAreaPillCompact();
     return;
   }
 
@@ -141,6 +143,7 @@ function updateFurniturePanelLayout() {
 
   const needsCompact = safeWidth < FURNITURE_WIDE_WIDTH;
   frame.classList.toggle("is-furniture-compact", needsCompact);
+  syncAreaPillCompact();
 }
 
 function syncFurnitureSelection() {
@@ -152,7 +155,7 @@ function syncFurnitureSelection() {
   furnitureToolBtn?.setAttribute("aria-pressed", String(selected));
 
   // Keep Select active when furniture tool is not selected
-  const selectBtn = document.querySelector('.left-toolbar .tool-btn[aria-label="Select"]');
+  const selectBtn = document.querySelector('.left-toolbar .tool-btn[data-tool="select"]');
   if (selectBtn && !selected) {
     selectBtn.classList.add("is-active");
     selectBtn.setAttribute("aria-pressed", "true");
@@ -590,12 +593,70 @@ window.addEventListener("resize", () => {
   if (state.appsOpen) positionAppsPanel();
   updateFurniturePanelLayout();
   syncAreaPillCompact();
+  syncTopbarCompact();
 });
 
 function syncAreaPillCompact() {
   if (!frame) return;
-  const narrow = window.innerWidth <= 1100 || frame.getBoundingClientRect().width <= 1100;
-  frame.classList.toggle("is-area-compact", narrow);
+  const areaPill = document.querySelector(".area-pill");
+  if (!areaPill) return;
+
+  const frameW = frame.getBoundingClientRect().width;
+  const narrow = window.innerWidth <= 1100 || frameW <= 1100;
+
+  // Measure with full label first, then decide if it collides with furniture UI.
+  frame.classList.remove("is-area-compact");
+  void frame.offsetWidth;
+
+  let crowded = false;
+  if (state.furnitureSelected) {
+    const areaRect = areaPill.getBoundingClientRect();
+    const panel = furniturePanel || document.getElementById("furniturePanel");
+    const banner = document.querySelector(".bottom-center");
+    const gap = 16;
+
+    const hits = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8) return false;
+      const overlapX = areaRect.right + gap > r.left && areaRect.left - gap < r.right;
+      const overlapY = areaRect.bottom > r.top && areaRect.top < r.bottom;
+      return overlapX && overlapY;
+    };
+
+    crowded = hits(panel) || hits(banner);
+  }
+
+  frame.classList.toggle("is-area-compact", narrow || crowded);
+}
+
+function syncTopbarCompact() {
+  if (!frame) return;
+  const left = document.querySelector(".left-cluster");
+  const right = document.querySelector(".right-cluster");
+  const center = document.querySelector(".center-cluster");
+  if (!left || !right || !center) return;
+
+  const gap = 12;
+  const overlaps = () => {
+    const L = left.getBoundingClientRect();
+    const R = right.getBoundingClientRect();
+    const C = center.getBoundingClientRect();
+    const hitsCenter = L.right + gap > C.left || R.left - gap < C.right;
+    const hitsSides = L.right + gap > R.left;
+    return hitsCenter || hitsSides;
+  };
+
+  frame.classList.remove("is-topbar-tight", "is-topbar-compact");
+  // Force layout, then tighten step by step if clusters collide.
+  void frame.offsetWidth;
+  if (overlaps()) {
+    frame.classList.add("is-topbar-tight");
+    void frame.offsetWidth;
+  }
+  if (overlaps()) {
+    frame.classList.add("is-topbar-compact");
+  }
 }
 
 syncAreaPillCompact();
@@ -603,3 +664,4 @@ syncAreaPillCompact();
 initIcons();
 initCanvas();
 syncPanels();
+requestAnimationFrame(syncTopbarCompact);

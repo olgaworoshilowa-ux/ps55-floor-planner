@@ -108,11 +108,16 @@ button {
   top: 14px;
   left: 12px;
   right: 12px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
+  column-gap: 12px;
   z-index: 5;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
 }
 
 .left-cluster,
@@ -121,6 +126,22 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.left-cluster {
+  justify-self: start;
+}
+
+.center-cluster {
+  justify-self: center;
+  flex: 0 0 auto;
+}
+
+.right-cluster {
+  justify-self: end;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
 }
 
 .pill,
@@ -163,8 +184,10 @@ button {
 }
 
 .project-pill {
-  min-width: 280px;
+  min-width: 0;
+  width: min(360px, 100%);
   max-width: 360px;
+  flex: 1 1 auto;
   justify-content: space-between;
 }
 
@@ -182,7 +205,24 @@ button {
 }
 
 .floor-pill {
+  flex: 0 0 auto;
   min-width: 128px;
+  padding: 0 14px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.floor-pill__label {
+  white-space: nowrap;
+}
+
+.cta.pro {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.cta-pro__short {
+  display: none;
 }
 
 .cloud-icon {
@@ -326,30 +366,39 @@ button {
   top: 50%;
   transform: translateY(-50%);
   width: 52px;
-  min-height: 260px;
-  padding: 6px;
+  height: 260px;
+  padding: 8px;
   align-items: center;
   justify-content: flex-start;
-  gap: 2px;
+  gap: 8px;
   border-radius: 100px;
-  background: rgba(245, 245, 245, 0.72);
+  background: #ffffff;
   border: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.04),
+    0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.left-toolbar__group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
 }
 
 .left-toolbar .tool-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   background: transparent;
   border: 0;
   box-shadow: none;
   display: grid;
   place-items: center;
-  padding: 0;
-  color: #454545;
+  padding: 10px;
+  color: #4b4b4b;
 }
 
 .left-toolbar .tool-btn__icon {
@@ -357,30 +406,39 @@ button {
   place-items: center;
   width: 24px;
   height: 24px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .left-toolbar .tool-btn__icon img {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .left-toolbar .tool-btn.is-active {
-  background: #ffffff;
-  color: #1aa73f;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.04);
+  color: #4b4b4b;
+  box-shadow: none;
 }
 
 .left-toolbar .tool-btn--add {
-  background: #1aa73f;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  margin-top: 2px;
+  width: 44px;
+  height: 44px;
+  border-radius: 100px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.left-toolbar .tool-btn--add .tool-btn__icon {
+  width: 32px;
+  height: 32px;
 }
 
 .left-toolbar .tool-btn--add .tool-btn__icon img {
-  width: 14px;
-  height: 14px;
+  width: 32px;
+  height: 32px;
 }
 
 .tool-btn {
@@ -415,17 +473,12 @@ button {
   display: none;
 }
 
-.left-toolbar .tool-btn.is-active {
-  background: #ffffff;
-  color: #1aa73f;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
 .toolbar-divider {
-  width: 24px;
-  height: 1px;
-  margin: 6px 0;
-  background: rgba(69, 69, 69, 0.14);
+  width: 18px;
+  height: 2px;
+  margin: 0;
+  border-radius: 3px;
+  background: #e8e8e8;
   flex: 0 0 auto;
 }
 
@@ -568,6 +621,38 @@ button {
   .area-pill__label {
     display: none !important;
   }
+
+  .project-pill {
+    max-width: 200px;
+  }
+}
+
+@container app (max-width: 1024px) {
+  .project-pill {
+    max-width: 140px;
+  }
+
+  .render-pill span:not(.ui-icon) {
+    display: none;
+  }
+
+  .render-pill {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .cta-pro__full {
+    display: none;
+  }
+
+  .cta-pro__short {
+    display: inline;
+  }
+
+  .cta.pro {
+    padding: 0 14px;
+  }
 }
 
 .frame.is-area-compact .area-pill {
@@ -581,6 +666,47 @@ button {
 
 .frame.is-area-compact .area-pill__label {
   display: none !important;
+}
+
+/* Topbar progressive compact — never hide Floor or Switch to Pro */
+.frame.is-topbar-tight .project-pill {
+  max-width: 200px;
+}
+
+.frame.is-topbar-tight .left-cluster,
+.frame.is-topbar-tight .right-cluster {
+  gap: 8px;
+}
+
+.frame.is-topbar-compact .project-pill {
+  max-width: 140px;
+}
+
+.frame.is-topbar-compact .render-pill span:not(.ui-icon) {
+  display: none;
+}
+
+.frame.is-topbar-compact .render-pill {
+  width: 40px;
+  padding: 0;
+  justify-content: center;
+}
+
+.frame.is-topbar-compact .cta-pro__full {
+  display: none;
+}
+
+.frame.is-topbar-compact .cta-pro__short {
+  display: inline;
+}
+
+.frame.is-topbar-compact .cta.pro {
+  padding: 0 14px;
+}
+
+.frame.is-topbar-compact .left-cluster,
+.frame.is-topbar-compact .right-cluster {
+  gap: 6px;
 }
 
 .bottom-center {
@@ -1373,7 +1499,7 @@ button {
 
 @media (max-width: 1100px) {
   .project-pill {
-    min-width: 220px;
+    max-width: 200px;
   }
 
   .settings-panel {
@@ -1403,7 +1529,7 @@ button {
 
 @media (max-width: 1024px) {
   .topbar {
-    gap: 8px;
+    column-gap: 8px;
   }
 
   .left-cluster,
@@ -1413,18 +1539,17 @@ button {
   }
 
   .project-pill {
-    min-width: 180px;
-    max-width: 220px;
+    max-width: 140px;
     padding: 0 12px;
   }
 
   .floor-pill {
     min-width: 0;
     padding: 0 12px;
+    gap: 6px;
   }
 
-  .render-pill span:last-child,
-  .cta.pro {
+  .render-pill span:not(.ui-icon) {
     display: none;
   }
 
@@ -1432,6 +1557,18 @@ button {
     width: 40px;
     padding: 0;
     justify-content: center;
+  }
+
+  .cta-pro__full {
+    display: none;
+  }
+
+  .cta-pro__short {
+    display: inline;
+  }
+
+  .cta.pro {
+    padding: 0 14px;
   }
 
   .hire-pill {
@@ -1529,16 +1666,23 @@ button {
 
 @media (max-width: 860px) {
   .topbar {
-    flex-wrap: wrap;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+
+  .center-cluster {
+    grid-column: 1 / -1;
+    justify-self: center;
+    order: 3;
   }
 
   .left-cluster,
   .right-cluster {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .project-pill {
-    min-width: 200px;
+    max-width: 160px;
   }
 
   .settings-panel {

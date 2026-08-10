@@ -31,9 +31,9 @@
               <span class="project-name">AI Upload - 2026-05-26 08:12:09</span>
               <span class="ui-icon dots"><i data-lucide="more-vertical"></i></span>
             </button>
-            <button class="pill floor-pill" aria-label="Floor selector">
+            <button class="pill floor-pill" aria-label="Floor selector" title="Floor 1">
               <span class="ui-icon"><i data-lucide="layers"></i></span>
-              <span>Floor 1</span>
+              <span class="floor-pill__label">Floor 1</span>
               <span class="ui-icon caret"><i data-lucide="chevron-down"></i></span>
             </button>
           </div>
@@ -64,7 +64,10 @@
             >
               <span class="ui-icon"><i data-lucide="settings"></i></span>
             </button>
-            <button class="cta pro">Switch to Pro</button>
+            <button class="cta pro" aria-label="Switch to Pro" title="Switch to Pro">
+              <span class="cta-pro__full">Switch to Pro</span>
+              <span class="cta-pro__short">Pro</span>
+            </button>
             <button class="avatar">H</button>
             <button class="cta share">
               <span class="ui-icon share-icon"><i data-lucide="share-2"></i></span>
@@ -129,21 +132,23 @@
         </button>
 
         <aside class="left-toolbar" aria-label="Tools">
-          <button class="tool-btn is-active" aria-label="Select" aria-pressed="true">
-            <span class="tool-btn__icon"><img src="./assets/toolbar/cursor.svg" alt="" width="20" height="20" /></span>
-          </button>
-          <button class="tool-btn" aria-label="Walls" aria-pressed="false">
-            <span class="tool-btn__icon"><img src="./assets/toolbar/square.svg" alt="" width="20" height="20" /></span>
-          </button>
-          <button class="tool-btn" aria-label="Doors" aria-pressed="false">
-            <span class="tool-btn__icon"><img src="./assets/toolbar/door.svg" alt="" width="20" height="20" /></span>
-          </button>
-          <button class="tool-btn" id="furnitureToolBtn" aria-label="Furniture" aria-pressed="false">
-            <span class="tool-btn__icon"><img src="./assets/toolbar/lamp.svg" alt="" width="20" height="20" /></span>
-          </button>
+          <div class="left-toolbar__group">
+            <button class="tool-btn is-active" data-tool="select" aria-label="Search" aria-pressed="true">
+              <span class="tool-btn__icon"><img src="./assets/toolbar/search.svg" alt="" width="24" height="24" /></span>
+            </button>
+            <button class="tool-btn" data-tool="create" aria-label="Draw" aria-pressed="false">
+              <span class="tool-btn__icon"><img src="./assets/toolbar/create.svg" alt="" width="24" height="24" /></span>
+            </button>
+            <button class="tool-btn" id="furnitureToolBtn" data-tool="furniture" aria-label="Furniture" aria-pressed="false">
+              <span class="tool-btn__icon"><img src="./assets/toolbar/armchairs.svg" alt="" width="24" height="24" /></span>
+            </button>
+            <button class="tool-btn" data-tool="plants" aria-label="Plants" aria-pressed="false">
+              <span class="tool-btn__icon"><img src="./assets/toolbar/trees.svg" alt="" width="24" height="24" /></span>
+            </button>
+          </div>
           <div class="toolbar-divider" aria-hidden="true"></div>
           <button class="tool-btn tool-btn--add" aria-label="Add">
-            <span class="tool-btn__icon"><img src="./assets/toolbar/plus-white.svg" alt="" width="24" height="24" /></span>
+            <span class="tool-btn__icon"><img src="./assets/toolbar/plus-add.svg" alt="" width="32" height="32" /></span>
           </button>
         </aside>
 
