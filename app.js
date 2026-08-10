@@ -589,7 +589,16 @@ window.addEventListener("resize", () => {
   if (state.unitsOpen) positionUnitsPanel();
   if (state.appsOpen) positionAppsPanel();
   updateFurniturePanelLayout();
+  syncAreaPillCompact();
 });
+
+function syncAreaPillCompact() {
+  if (!frame) return;
+  const narrow = window.innerWidth <= 1100 || frame.getBoundingClientRect().width <= 1100;
+  frame.classList.toggle("is-area-compact", narrow);
+}
+
+syncAreaPillCompact();
 
 initIcons();
 initCanvas();

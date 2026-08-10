@@ -39,6 +39,8 @@ button {
 .app-shell {
   height: 100vh;
   width: 100vw;
+  container-type: inline-size;
+  container-name: app;
 }
 
 .frame {
@@ -532,19 +534,53 @@ button {
 }
 
 .area-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 8px;
   min-width: 120px;
   height: 42px;
   padding: 0 16px;
   border-radius: 999px;
   color: #4d4d4d;
-  transition: min-width 180ms ease, padding 180ms ease, width 180ms ease;
+  overflow: hidden;
+  flex: 0 0 auto;
+  transition: min-width 180ms ease, padding 180ms ease, width 180ms ease, gap 180ms ease;
 }
 
 .area-pill__label {
   white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Also collapse when the app shell itself is narrow (embedded / resized) */
+@container app (max-width: 1100px) {
+  .area-pill {
+    min-width: 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .area-pill__label {
+    display: none !important;
+  }
+}
+
+.frame.is-area-compact .area-pill {
+  min-width: 42px;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+.frame.is-area-compact .area-pill__label {
+  display: none !important;
 }
 
 .bottom-center {
@@ -1349,6 +1385,20 @@ button {
     left: 320px;
     top: 400px;
   }
+
+  /* Collapse area value into icon-only button */
+  .area-pill {
+    min-width: 42px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+  }
+
+  .area-pill__label {
+    display: none !important;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -1413,7 +1463,7 @@ button {
   }
 
   .area-pill {
-    min-width: 0;
+    min-width: 42px;
     width: 42px;
     height: 42px;
     padding: 0;
@@ -1422,15 +1472,7 @@ button {
   }
 
   .area-pill__label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+    display: none !important;
   }
 
   .bottom-center {
