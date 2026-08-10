@@ -24,6 +24,7 @@ const lineColorSwatches = document.getElementById("lineColorSwatches");
 const zoomInBtn = document.getElementById("zoomInBtn");
 const zoomOutBtn = document.getElementById("zoomOutBtn");
 const centerViewBtn = document.getElementById("centerViewBtn");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
 const appsTrigger = document.getElementById("appsTrigger");
 const appsPanel = document.getElementById("appsPanel");
 const topbarSettingsTrigger = document.getElementById("topbarSettingsTrigger");
@@ -504,6 +505,47 @@ centerViewBtn?.addEventListener("click", () => {
   resetView();
   showToast("View centered");
 });
+
+function isFullscreen() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function syncFullscreenButton() {
+  if (!fullscreenBtn) return;
+  const on = isFullscreen();
+  fullscreenBtn.classList.toggle("is-active", on);
+  fullscreenBtn.setAttribute("aria-pressed", String(on));
+  fullscreenBtn.setAttribute("aria-label", on ? "Exit fullscreen" : "Fullscreen");
+  const enter = fullscreenBtn.querySelector(".fullscreen-enter");
+  const exit = fullscreenBtn.querySelector(".fullscreen-exit");
+  if (enter) enter.hidden = on;
+  if (exit) exit.hidden = !on;
+}
+
+async function toggleFullscreen() {
+  try {
+    if (isFullscreen()) {
+      if (document.exitFullscreen) await document.exitFullscreen();
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else {
+      const root = document.documentElement;
+      if (root.requestFullscreen) await root.requestFullscreen();
+      else if (root.webkitRequestFullscreen) root.webkitRequestFullscreen();
+    }
+  } catch {
+    // Browser blocked fullscreen — ignore quietly in this prototype.
+  }
+  syncFullscreenButton();
+}
+
+fullscreenBtn?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  toggleFullscreen();
+});
+
+document.addEventListener("fullscreenchange", syncFullscreenButton);
+document.addEventListener("webkitfullscreenchange", syncFullscreenButton);
+syncFullscreenButton();
 
 for (const button of document.querySelectorAll(".mode")) {
   button.addEventListener("click", () => {

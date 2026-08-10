@@ -154,7 +154,10 @@
             </span>
           </button>
           <button class="tool-btn small" aria-label="Help"><span class="ui-icon"><i data-lucide="help-circle"></i></span></button>
-          <button class="tool-btn small" aria-label="Reset view"><span class="ui-icon"><i data-lucide="rotate-cw"></i></span></button>
+          <button class="tool-btn small" id="fullscreenBtn" aria-label="Fullscreen" aria-pressed="false">
+            <span class="ui-icon fullscreen-enter"><i data-lucide="maximize-2"></i></span>
+            <span class="ui-icon fullscreen-exit" hidden><i data-lucide="minimize-2"></i></span>
+          </button>
           <button class="tool-btn small" id="centerViewBtn" aria-label="Center view"><span class="ui-icon"><i data-lucide="target"></i></span></button>
           <div class="zoom-stack">
             <button class="zoom-btn" id="zoomInBtn" aria-label="Zoom in"><span class="ui-icon"><i data-lucide="plus"></i></span></button>

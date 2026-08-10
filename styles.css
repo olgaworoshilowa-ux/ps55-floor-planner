@@ -403,11 +403,14 @@ button {
   padding: 0;
 }
 
-.tool-btn.is-active,
-.round-btn.is-active {
-  background: white;
+.tool-btn.small.is-active {
+  background: #ffffff;
   color: var(--green);
   box-shadow: 0 8px 24px rgba(35, 166, 59, 0.16);
+}
+
+#fullscreenBtn .ui-icon[hidden] {
+  display: none;
 }
 
 .left-toolbar .tool-btn.is-active {
