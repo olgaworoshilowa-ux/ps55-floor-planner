@@ -324,11 +324,61 @@ button {
   top: 50%;
   transform: translateY(-50%);
   width: 52px;
-  padding: 12px 0;
+  min-height: 260px;
+  padding: 6px;
   align-items: center;
-  border-radius: 28px;
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: var(--soft-shadow);
+  justify-content: flex-start;
+  gap: 2px;
+  border-radius: 100px;
+  background: rgba(245, 245, 245, 0.72);
+  border: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.left-toolbar .tool-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 24px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #454545;
+}
+
+.left-toolbar .tool-btn__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  overflow: hidden;
+}
+
+.left-toolbar .tool-btn__icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.left-toolbar .tool-btn.is-active {
+  background: #ffffff;
+  color: #1aa73f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.left-toolbar .tool-btn--add {
+  background: #1aa73f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  margin-top: 2px;
+}
+
+.left-toolbar .tool-btn--add .tool-btn__icon img {
+  width: 14px;
+  height: 14px;
 }
 
 .tool-btn {
@@ -360,10 +410,18 @@ button {
   box-shadow: 0 8px 24px rgba(35, 166, 59, 0.16);
 }
 
+.left-toolbar .tool-btn.is-active {
+  background: #ffffff;
+  color: #1aa73f;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
 .toolbar-divider {
-  width: 20px;
+  width: 24px;
   height: 1px;
-  background: rgba(69, 69, 69, 0.12);
+  margin: 6px 0;
+  background: rgba(69, 69, 69, 0.14);
+  flex: 0 0 auto;
 }
 
 .plus .ui-icon svg {

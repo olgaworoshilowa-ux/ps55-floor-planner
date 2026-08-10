@@ -149,6 +149,17 @@ function syncFurnitureSelection() {
   furniturePanel?.setAttribute("aria-hidden", String(!selected));
   furnitureToolBtn?.classList.toggle("is-active", selected);
   furnitureToolBtn?.setAttribute("aria-pressed", String(selected));
+
+  // Keep Select active when furniture tool is not selected
+  const selectBtn = document.querySelector('.left-toolbar .tool-btn[aria-label="Select"]');
+  if (selectBtn && !selected) {
+    selectBtn.classList.add("is-active");
+    selectBtn.setAttribute("aria-pressed", "true");
+  } else if (selectBtn && selected) {
+    selectBtn.classList.remove("is-active");
+    selectBtn.setAttribute("aria-pressed", "false");
+  }
+
   requestAnimationFrame(updateFurniturePanelLayout);
 }
 
@@ -376,6 +387,18 @@ furnitureToolBtn?.addEventListener("click", (event) => {
   }
   selectFurniture("sofa-1");
 });
+
+for (const btn of document.querySelectorAll(".left-toolbar .tool-btn:not(.tool-btn--add):not(#furnitureToolBtn)")) {
+  btn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    clearFurnitureSelection();
+    for (const other of document.querySelectorAll(".left-toolbar .tool-btn:not(.tool-btn--add)")) {
+      const on = other === btn;
+      other.classList.toggle("is-active", on);
+      other.setAttribute("aria-pressed", String(on));
+    }
+  });
+}
 
 planLayer?.addEventListener("click", (event) => {
   const furniture = event.target.closest(".furniture");

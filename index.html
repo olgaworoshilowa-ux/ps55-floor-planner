@@ -128,13 +128,23 @@
           <span>Hire a designer</span>
         </button>
 
-        <aside class="left-toolbar">
-          <button class="tool-btn" aria-label="Search"><span class="ui-icon"><i data-lucide="search"></i></span></button>
-          <button class="tool-btn" aria-label="Walls"><span class="ui-icon"><i data-lucide="square"></i></span></button>
-          <button class="tool-btn" id="furnitureToolBtn" aria-label="Furniture" aria-pressed="false"><span class="ui-icon"><i data-lucide="armchair"></i></span></button>
-          <button class="tool-btn" aria-label="Landscape"><span class="ui-icon"><i data-lucide="tree-pine"></i></span></button>
-          <div class="toolbar-divider"></div>
-          <button class="tool-btn plus" aria-label="Add"><span class="ui-icon"><i data-lucide="plus"></i></span></button>
+        <aside class="left-toolbar" aria-label="Tools">
+          <button class="tool-btn is-active" aria-label="Select" aria-pressed="true">
+            <span class="tool-btn__icon"><img src="./assets/toolbar/cursor.svg" alt="" width="20" height="20" /></span>
+          </button>
+          <button class="tool-btn" aria-label="Walls" aria-pressed="false">
+            <span class="tool-btn__icon"><img src="./assets/toolbar/square.svg" alt="" width="20" height="20" /></span>
+          </button>
+          <button class="tool-btn" aria-label="Doors" aria-pressed="false">
+            <span class="tool-btn__icon"><img src="./assets/toolbar/door.svg" alt="" width="20" height="20" /></span>
+          </button>
+          <button class="tool-btn" id="furnitureToolBtn" aria-label="Furniture" aria-pressed="false">
+            <span class="tool-btn__icon"><img src="./assets/toolbar/lamp.svg" alt="" width="20" height="20" /></span>
+          </button>
+          <div class="toolbar-divider" aria-hidden="true"></div>
+          <button class="tool-btn tool-btn--add" aria-label="Add">
+            <span class="tool-btn__icon"><img src="./assets/toolbar/plus-white.svg" alt="" width="24" height="24" /></span>
+          </button>
         </aside>
 
         <aside class="right-toolbar">
