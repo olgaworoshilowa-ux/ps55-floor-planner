@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Floor Planner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="frame" id="frame">
+        <div class="canvas-stage" id="canvasStage">
+          <div class="canvas-grid" aria-hidden="true"></div>
+          <svg class="plan-layer" id="planLayer" viewBox="0 0 1200 800" aria-label="Floor plan preview">
+            <g id="roomGroup"></g>
+            <g id="externalDims"></g>
+            <g id="internalDims"></g>
+            <g id="objectDims"></g>
+          </svg>
+        </div>
+
+        <div class="panel-scrim" id="panelScrim" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <div class="left-cluster">
+            <button class="pill ghost icon-only" aria-label="Back">
+              <span class="ui-icon"><i data-lucide="arrow-left"></i></span>
+            </button>
+            <button class="pill project-pill" id="projectTrigger" aria-label="Project menu" aria-expanded="false" aria-controls="projectMenu">
+              <span class="ui-icon cloud-icon"><i data-lucide="cloud-upload"></i></span>
+              <span class="project-name">AI Upload - 2026-05-26 08:12:09</span>
+              <span class="ui-icon dots"><i data-lucide="more-vertical"></i></span>
+            </button>
+            <button class="pill floor-pill" aria-label="Floor selector">
+              <span class="ui-icon"><i data-lucide="layers"></i></span>
+              <span>Floor 1</span>
+              <span class="ui-icon caret"><i data-lucide="chevron-down"></i></span>
+            </button>
+          </div>
+
+          <div class="center-cluster">
+            <div class="mode-switch" aria-label="2D 3D toggle">
+              <button class="mode active" data-mode="2d">2D</button>
+              <button class="mode" data-mode="3d">3D</button>
+            </div>
+          </div>
+
+          <div class="right-cluster">
+            <button class="pill small render-pill">
+              <span class="ui-icon"><i data-lucide="camera"></i></span>
+              <span>Render</span>
+            </button>
+            <button class="round-btn" aria-label="Layout"><span class="ui-icon"><i data-lucide="ruler"></i></span></button>
+            <button class="round-btn" aria-label="Comments"><span class="ui-icon"><i data-lucide="message-square"></i></span></button>
+            <button class="round-btn" id="appsTrigger" aria-label="Apps" aria-expanded="false" aria-controls="appsPanel">
+              <span class="ui-icon"><i data-lucide="shapes"></i></span>
+            </button>
+            <button
+              class="round-btn"
+              id="topbarSettingsTrigger"
+              aria-label="Settings"
+              aria-expanded="false"
+              aria-controls="settingsPanel"
+            >
+              <span class="ui-icon"><i data-lucide="settings"></i></span>
+            </button>
+            <button class="cta pro">Switch to Pro</button>
+            <button class="avatar">H</button>
+            <button class="cta share">
+              <span class="ui-icon share-icon"><i data-lucide="share-2"></i></span>
+              <span>Share</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="apps-panel layer-card" id="appsPanel">
+          <button class="apps-row">
+            <span class="apps-icon"><i data-lucide="sparkles"></i></span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">AI studio</div>
+            </div>
+          </button>
+          <button class="apps-row">
+            <span class="apps-icon"><i data-lucide="image-up"></i></span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Upload image</div>
+              <div class="apps-copy">Add any image to your canvas</div>
+            </div>
+          </button>
+          <button class="apps-row">
+            <span class="apps-icon"><i data-lucide="pen-line"></i></span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Add moodboard</div>
+            </div>
+          </button>
+          <div class="divider"></div>
+          <button class="apps-row">
+            <span class="apps-icon"><i data-lucide="zap"></i></span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Report generator</div>
+              <div class="apps-copy">Export your project in PDF</div>
+            </div>
+          </button>
+          <button class="apps-row">
+            <span class="apps-icon"><i data-lucide="printer"></i></span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Print</div>
+            </div>
+          </button>
+          <button class="apps-row">
+            <span class="apps-icon cad-file-icon" aria-hidden="true">DWG</span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Export DXF</div>
+              <div class="apps-copy">Fully compatible with AutoCAD, ArchieCAD, Revit an etcc</div>
+            </div>
+          </button>
+          <button class="apps-row">
+            <span class="apps-icon cad-file-icon" aria-hidden="true">DWG</span>
+            <div class="apps-copy-wrap">
+              <div class="apps-title">Export DWG</div>
+              <div class="apps-copy">Fully compatible with AutoCAD</div>
+            </div>
+          </button>
+        </div>
+
+        <button class="hire-pill">
+          <span class="ui-icon"><i data-lucide="users"></i></span>
+          <span>Hire a designer</span>
+        </button>
+
+        <aside class="left-toolbar">
+          <button class="tool-btn" aria-label="Search"><span class="ui-icon"><i data-lucide="search"></i></span></button>
+          <button class="tool-btn" aria-label="Walls"><span class="ui-icon"><i data-lucide="square"></i></span></button>
+          <button class="tool-btn" id="furnitureToolBtn" aria-label="Furniture" aria-pressed="false"><span class="ui-icon"><i data-lucide="armchair"></i></span></button>
+          <button class="tool-btn" aria-label="Landscape"><span class="ui-icon"><i data-lucide="tree-pine"></i></span></button>
+          <div class="toolbar-divider"></div>
+          <button class="tool-btn plus" aria-label="Add"><span class="ui-icon"><i data-lucide="plus"></i></span></button>
+        </aside>
+
+        <aside class="right-toolbar">
+          <button class="sparkle" aria-label="AI assistant">
+            <span class="sparkle-icon">
+              <img src="./assets/ai-sparkle.svg" alt="" width="20" height="20" />
+            </span>
+          </button>
+          <button class="tool-btn small" aria-label="Help"><span class="ui-icon"><i data-lucide="help-circle"></i></span></button>
+          <button class="tool-btn small" aria-label="Reset view"><span class="ui-icon"><i data-lucide="rotate-cw"></i></span></button>
+          <button class="tool-btn small" id="centerViewBtn" aria-label="Center view"><span class="ui-icon"><i data-lucide="target"></i></span></button>
+          <div class="zoom-stack">
+            <button class="zoom-btn" id="zoomInBtn" aria-label="Zoom in"><span class="ui-icon"><i data-lucide="plus"></i></span></button>
+            <button class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out"><span class="ui-icon"><i data-lucide="minus"></i></span></button>
+          </div>
+        </aside>
+
+        <div class="bottom-left">
+          <div class="history-pill">
+            <button aria-label="Undo"><span class="ui-icon"><i data-lucide="undo-2"></i></span></button>
+            <button aria-label="Redo"><span class="ui-icon"><i data-lucide="redo-2"></i></span></button>
+          </div>
+          <div class="area-pill">
+            <span class="ui-icon"><i data-lucide="hash"></i></span>
+            <span>1394 ft²</span>
+          </div>
+        </div>
+
+        <div class="bottom-center">
+          <button class="unlock">Unlock all features</button>
+          <button class="plans">Explore Plans</button>
+        </div>
+
+        <div class="furniture-panel" id="furniturePanel" role="toolbar" aria-label="Furniture properties" aria-hidden="true">
+          <div class="furniture-panel__body">
+            <div class="furniture-panel__row furniture-panel__row--dims">
+              <label class="prop-field prop-field--md">
+                <span class="prop-label">Width, cm</span>
+                <span class="prop-control">
+                  <input class="prop-input" type="text" value="206.00" data-prop="width" inputmode="decimal" />
+                  <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                </span>
+              </label>
+              <label class="prop-field prop-field--md">
+                <span class="prop-label">Height, cm</span>
+                <span class="prop-control">
+                  <input class="prop-input" type="text" value="206.00" data-prop="height" inputmode="decimal" />
+                  <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                </span>
+              </label>
+              <span class="prop-divider" aria-hidden="true"></span>
+              <label class="prop-field prop-field--wide">
+                <span class="prop-label">Levitation, cm</span>
+                <span class="prop-control">
+                  <input class="prop-input" type="text" value="206.00" data-prop="levitation" inputmode="decimal" />
+                  <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                </span>
+              </label>
+              <span class="prop-divider" aria-hidden="true"></span>
+            </div>
+            <div class="furniture-panel__row furniture-panel__row--axes">
+              <div class="furniture-panel__axes">
+                <label class="prop-field">
+                  <span class="prop-label">X</span>
+                  <span class="prop-control">
+                    <input class="prop-input" type="text" value="360" data-prop="x" inputmode="text" />
+                    <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                  </span>
+                </label>
+                <label class="prop-field">
+                  <span class="prop-label">Y</span>
+                  <span class="prop-control">
+                    <input class="prop-input" type="text" value="360" data-prop="y" inputmode="text" />
+                    <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                  </span>
+                </label>
+                <label class="prop-field">
+                  <span class="prop-label">Z</span>
+                  <span class="prop-control">
+                    <input class="prop-input" type="text" value="360" data-prop="z" inputmode="text" />
+                    <img class="prop-scrub" src="./assets/scrub-arrows.svg" alt="" width="11" height="8" />
+                  </span>
+                </label>
+              </div>
+              <div class="prop-rotate">
+                <span class="prop-rotate-label">
+                  Rotate in 3D
+                  <img class="prop-help" src="./assets/help-notify.svg" alt="" width="16" height="16" title="Rotate the selected furniture freely in 3D" />
+                </span>
+                <button class="toggle on" data-setting="rotate3d" aria-label="Rotate in 3D" aria-pressed="true"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-menu layer-card" id="projectMenu">
+          <div class="menu-header">
+            <div class="menu-title">AI Upload - 2026-05-26...</div>
+            <div class="menu-subtitle">Saved today at 14:00</div>
+          </div>
+          <button class="menu-row" id="exportTrigger" data-menu="export">
+            <span class="menu-icon"><i data-lucide="arrow-down-circle"></i></span>
+            <span>Export</span>
+            <span class="row-caret"><i data-lucide="chevron-right"></i></span>
+          </button>
+          <button class="menu-row" id="settingsTrigger" data-menu="settings">
+            <span class="menu-icon"><i data-lucide="settings"></i></span>
+            <span>Settings</span>
+            <span class="row-caret"><i data-lucide="chevron-right"></i></span>
+          </button>
+          <button class="menu-row" data-menu="share">
+            <span class="menu-icon"><i data-lucide="share-2"></i></span>
+            <span>Share</span>
+          </button>
+          <button class="menu-row" data-menu="duplicate">
+            <span class="menu-icon"><i data-lucide="copy"></i></span>
+            <span>Duplicate</span>
+          </button>
+        </div>
+
+        <div class="export-panel layer-card" id="exportPanel">
+          <button class="export-row">
+            <span class="export-icon"><i data-lucide="zap"></i></span>
+            <div class="export-copy-wrap">
+              <div class="export-title">Report generator</div>
+              <div class="export-copy">Export your project in PDF</div>
+            </div>
+          </button>
+          <button class="export-row">
+            <span class="export-icon"><i data-lucide="printer"></i></span>
+            <div class="export-copy-wrap">
+              <div class="export-title">Print</div>
+            </div>
+          </button>
+          <div class="divider"></div>
+          <button class="export-row">
+            <span class="export-icon cad-file-icon" aria-hidden="true">DWG</span>
+            <div class="export-copy-wrap">
+              <div class="export-title">Export DWG</div>
+              <div class="export-copy">Fully compatible with AutoCAD</div>
+            </div>
+          </button>
+          <button class="export-row">
+            <span class="export-icon cad-file-icon" aria-hidden="true">DWG</span>
+            <div class="export-copy-wrap">
+              <div class="export-title">Export DXF</div>
+              <div class="export-copy">Fully compatible with AutoCAD, ArchieCAD, Revit an etcc</div>
+            </div>
+          </button>
+        </div>
+
+        <div class="settings-panel layer-card" id="settingsPanel">
+          <div class="settings-list">
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="eye-off"></i></span>
+                <div>
+                  <div class="setting-title">Hide objects</div>
+                  <div class="setting-copy">All furniture, windows, doors in the project will be hidden</div>
+                </div>
+              </div>
+              <button class="toggle" data-setting="hideObjects" aria-label="Hide objects"></button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="magnet"></i></span>
+                <div class="setting-title">Object snapping</div>
+              </div>
+              <button class="toggle on" data-setting="objectSnapping" aria-label="Object snapping"></button>
+            </div>
+
+            <button class="setting-item plain">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="grid-3x3"></i></span>
+                <div class="setting-title">Snap to grid</div>
+              </div>
+              <div class="setting-value">none <span class="row-caret"><i data-lucide="chevron-right"></i></span></div>
+            </button>
+
+            <div class="divider"></div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="lock"></i></span>
+                <div class="setting-title">Lock walls</div>
+              </div>
+              <button class="toggle" data-setting="lockWalls" aria-label="Lock walls"></button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="home"></i></span>
+                <div class="setting-title">Hide roof <span class="pro-badge">Pro</span></div>
+              </div>
+              <button class="toggle" data-setting="hideRoof" aria-label="Hide roof"></button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="box"></i></span>
+                <div class="setting-title">Hide walls in 3D</div>
+              </div>
+              <button class="toggle" data-setting="hideWalls3d" aria-label="Hide walls in 3D"></button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="copy-x"></i></span>
+                <div>
+                  <div class="setting-title">Disable copying <span class="pro-badge">Pro</span></div>
+                  <div class="setting-copy">Restrict copying your project by other user</div>
+                </div>
+              </div>
+              <button class="toggle" data-setting="disableCopying" aria-label="Disable copying"></button>
+            </div>
+
+            <div class="setting-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="sparkles"></i></span>
+                <div>
+                  <div class="setting-title">Enhanced 3D visuals</div>
+                  <div class="setting-copy">Improves visual quality in 3D mode, but may affect editor performance</div>
+                </div>
+              </div>
+              <button class="toggle" data-setting="enhanced3d" aria-label="Enhanced 3D visuals"></button>
+            </div>
+
+            <button class="setting-item nav-item" id="unitsTrigger">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="ruler"></i></span>
+                <div class="setting-title">Units &amp; Dimensions</div>
+              </div>
+              <div class="setting-value"><span class="row-caret"><i data-lucide="chevron-right"></i></span></div>
+            </button>
+
+            <button class="setting-item nav-item">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="image"></i></span>
+                <div class="setting-title">Background</div>
+              </div>
+              <div class="color-chip"></div>
+            </button>
+
+            <button class="setting-item nav-item" id="createThumbnailItem">
+              <div class="setting-leading">
+                <span class="setting-icon"><i data-lucide="camera"></i></span>
+                <div class="setting-title">Create thumbnail</div>
+              </div>
+              <div class="setting-value"><span class="row-caret"><i data-lucide="chevron-right"></i></span></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="units-panel layer-card" id="unitsPanel">
+          <div class="units-row top">
+            <div class="setting-title">Units</div>
+            <div class="unit-switch" id="unitSwitch">
+              <button data-unit="metric">m, cm</button>
+              <button class="active" data-unit="imperial">ft, inch</button>
+            </div>
+          </div>
+          <div class="units-row">
+            <div class="setting-title">External dimensions</div>
+            <button class="toggle on" data-dim="external" aria-label="External dimensions"></button>
+          </div>
+          <div class="units-row">
+            <div class="setting-title">Internal dimensions</div>
+            <button class="toggle on" data-dim="internal" aria-label="Internal dimensions"></button>
+          </div>
+          <div class="units-row">
+            <div class="setting-title">Object distance</div>
+            <button class="toggle on" data-dim="objectDistance" aria-label="Object distance"></button>
+          </div>
+          <div class="units-row">
+            <div class="setting-title">Extension lines</div>
+            <button class="toggle on" data-dim="extensionLines" aria-label="Extension lines"></button>
+          </div>
+          <div class="units-row">
+            <div class="setting-title">Line color</div>
+            <div class="swatches" id="lineColorSwatches">
+              <button class="swatch dark active" data-color="dark" aria-label="Dark line color"></button>
+              <button class="swatch light" data-color="light" aria-label="Light line color"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="annotation-line" id="annotationLine" aria-hidden="true"></div>
+        <div class="status-toast" id="statusToast" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
